@@ -78,12 +78,6 @@ dependencies {
     //glide
     implementation(libs.glide)
 
-    //biometria
-    implementation(libs.androidx.biometric)
-
-    //lottie
-    implementation(libs.lottie)
-
     //test
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
