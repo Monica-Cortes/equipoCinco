@@ -19,13 +19,17 @@
     <string name="hint_nombre_propietario">Nombre del Propietario</string>
     <string name="hint_telefono">Teléfono</string>
 
-    <!-- Biometría -->
-    <string name="autenticacion_biometria">Autenticación con Biometría</string>
-    <string name="ingrese_huella">Ingrese su huella digital</string>
+    <!-- Login -->
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="login">Login</string>
+    <string name="registrate">Regístrate</string>
+    <string name="login_incorrecto">Login incorrecto</string>
+    <string name="error_registro">Error en el registro</string>
+
     <string name="cancelar">Cancelar</string>
 
     <!-- Mensajes -->
-    <string name="sin_biometria">La biometría no está disponible o no hay una huella registrada en este dispositivo</string>
     <string name="selecciona_sintoma">Selecciona un síntoma</string>
 
     <string-array name="sintomas">
