@@ -1,25 +1,28 @@
 package com.example.dogapp.view.fragment
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.biometric.BiometricManager
-import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_WEAK
-import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.dogapp.R
 import com.example.dogapp.databinding.FragmentLoginBinding
-import com.example.dogapp.viewmodel.CitaViewModel
+import com.example.dogapp.viewmodel.LoginViewModel
+import kotlinx.coroutines.launch
 
 class LoginFragment : Fragment() {
 
     private lateinit var binding: FragmentLoginBinding
-    private val citaViewModel: CitaViewModel by viewModels()
+    private val loginViewModel: LoginViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -34,49 +37,62 @@ class LoginFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         controladores()
+        observarResultados()
     }
 
     private fun controladores() {
-        binding.lavHuella.setOnClickListener {
-            mostrarBiometria()
+        val colorPlaceholder = ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.grisPlaceholder))
+        binding.tilEmail.setDefaultHintTextColor(colorPlaceholder)
+        binding.tilPassword.setDefaultHintTextColor(colorPlaceholder)
+
+        binding.etEmail.doAfterTextChanged { actualizarBotones() }
+        binding.etPassword.doAfterTextChanged { actualizarBotones() }
+
+        binding.btnLogin.setOnClickListener {
+            loginViewModel.login(emailIngresado(), passwordIngresado())
         }
+
+        binding.tvRegistrate.setOnClickListener {
+            loginViewModel.register(emailIngresado(), passwordIngresado())
+        }
+
+        actualizarBotones()
     }
 
-    // Muestra la ventana emergente de huella digital si el dispositivo la soporta
-    private fun mostrarBiometria() {
-        val biometricManager = BiometricManager.from(requireContext())
-        if (biometricManager.canAuthenticate(BIOMETRIC_WEAK) != BiometricManager.BIOMETRIC_SUCCESS) {
-            Toast.makeText(context, getString(R.string.sin_biometria), Toast.LENGTH_LONG).show()
-            return
-        }
+    // Activa el login y el registro solo cuando email y contraseña tienen texto
+    private fun actualizarBotones() {
+        val camposLlenos = emailIngresado().isNotBlank() && passwordIngresado().isNotBlank()
+        binding.btnLogin.isEnabled = camposLlenos
+        binding.tvRegistrate.isEnabled = camposLlenos
+        binding.tvRegistrate.alpha = if (camposLlenos) 1f else 0.5f
+    }
 
-        val executor = ContextCompat.getMainExecutor(requireContext())
-        val biometricPrompt = BiometricPrompt(this, executor,
-            object : BiometricPrompt.AuthenticationCallback() {
-
-                override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
-                    super.onAuthenticationSucceeded(result)
-                    findNavController().navigate(R.id.action_loginFragment_to_homeFragment)
-                }
-
-                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
-                    super.onAuthenticationError(errorCode, errString)
-                    // Si el usuario cancela no se muestra error; los demás son mensajes del dispositivo
-                    if (errorCode != BiometricPrompt.ERROR_NEGATIVE_BUTTON &&
-                        errorCode != BiometricPrompt.ERROR_USER_CANCELED
-                    ) {
-                        Toast.makeText(context, errString, Toast.LENGTH_SHORT).show()
+    private fun observarResultados() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    loginViewModel.loginResult.collect { exitoso ->
+                        if (exitoso) {
+                            findNavController().navigate(R.id.action_loginFragment_to_homeFragment)
+                        } else {
+                            Toast.makeText(context, getString(R.string.login_incorrecto), Toast.LENGTH_SHORT).show()
+                        }
                     }
                 }
-            })
-
-        val promptInfo = BiometricPrompt.PromptInfo.Builder()
-            .setTitle(getString(R.string.autenticacion_biometria))
-            .setSubtitle(getString(R.string.ingrese_huella))
-            .setNegativeButtonText(getString(R.string.cancelar))
-            .setAllowedAuthenticators(BIOMETRIC_WEAK)
-            .build()
-
-        biometricPrompt.authenticate(promptInfo)
+                launch {
+                    loginViewModel.registerResult.collect { exitoso ->
+                        if (exitoso) {
+                            findNavController().navigate(R.id.action_loginFragment_to_homeFragment)
+                        } else {
+                            Toast.makeText(context, getString(R.string.error_registro), Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
+            }
+        }
     }
+
+    private fun emailIngresado(): String = binding.etEmail.text?.toString()?.trim().orEmpty()
+
+    private fun passwordIngresado(): String = binding.etPassword.text?.toString().orEmpty()
 }
