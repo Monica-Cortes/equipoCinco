@@ -15,7 +15,6 @@ import com.example.dogapp.R
 import com.example.dogapp.model.Cita
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-// TODO HU 4.0: mostrar la cita recibida por Bundle ("clave"), FAB eliminar (deleteCita) y FAB editar hacia EditCita.
 class DetailCitaFragment : Fragment() {
 
     private lateinit var binding: FragmentDetailCitaBinding
@@ -55,7 +54,7 @@ class DetailCitaFragment : Fragment() {
     private fun cargarDatos(){
         val cita = cita ?: return
         binding.toolbar.tvTitle.text = cita.nombreMascota
-        binding.tvTurno.text = "# ${cita.id}"
+        binding.tvTurno.text = "# ${cita.turno}"
         binding.tvRaza.text = cita.raza
         binding.tvSintoma.text = cita.sintoma
         binding.tvPropietario.text = cita.nombrePropietario
