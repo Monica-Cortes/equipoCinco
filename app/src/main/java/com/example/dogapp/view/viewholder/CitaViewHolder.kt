@@ -16,7 +16,7 @@ class CitaViewHolder(
     fun setItemCita(cita: Cita) {
         binding.tvNombre.text = cita.nombreMascota
         binding.tvSintoma.text = cita.sintoma
-        binding.tvTurno.text = "# ${cita.id}"
+        binding.tvTurno.text = "# ${cita.turno}"
         Glide.with(binding.root.context)
             .load(cita.imagenUrl)
             .into(binding.ivMascota)

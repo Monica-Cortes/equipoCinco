@@ -1,18 +1,16 @@
 package com.example.dogapp.viewmodel
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.dogapp.model.Cita
 import com.example.dogapp.repository.CitaRepository
 import kotlinx.coroutines.launch
 
-class CitaViewModel(application: Application) : AndroidViewModel(application) {
+class CitaViewModel : ViewModel() {
 
-    val context = getApplication<Application>()
-    private val citaRepository = CitaRepository(context)
+    private val citaRepository = CitaRepository()
 
     private val _listCitas = MutableLiveData<MutableList<Cita>>()
     val listCitas: LiveData<MutableList<Cita>> get() = _listCitas

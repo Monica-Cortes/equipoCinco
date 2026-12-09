@@ -1,17 +1,18 @@
 package com.example.dogapp.model
 
-import androidx.room.Entity
-import androidx.room.PrimaryKey
+import com.google.firebase.firestore.DocumentId
 import java.io.Serializable
 
-@Entity
+// Documento de Firestore: users/{uid}/citas/{id}
+// Todos los campos tienen valor por defecto: Firestore necesita un constructor vacío
 data class Cita(
-    @PrimaryKey(autoGenerate = true)
-    val id: Int = 0,
-    val nombreMascota: String,
-    val raza: String,
-    val nombrePropietario: String,
-    val telefono: String,
-    val sintoma: String,
+    @DocumentId
+    val id: String = "",
+    val turno: Int = 0,
+    val nombreMascota: String = "",
+    val raza: String = "",
+    val nombrePropietario: String = "",
+    val telefono: String = "",
+    val sintoma: String = "",
     val imagenUrl: String = ""
 ) : Serializable
