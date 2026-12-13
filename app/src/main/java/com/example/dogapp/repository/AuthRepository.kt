@@ -2,10 +2,11 @@ package com.example.dogapp.repository
 
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.tasks.await
+import javax.inject.Inject
 
-class AuthRepository {
-
-    private val auth = FirebaseAuth.getInstance()
+class AuthRepository @Inject constructor(
+    private val auth: FirebaseAuth
+) {
 
     suspend fun login(email: String, password: String): Boolean {
         return try {

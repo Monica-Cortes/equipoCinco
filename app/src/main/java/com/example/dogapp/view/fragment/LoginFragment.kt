@@ -18,7 +18,9 @@ import com.example.dogapp.R
 import com.example.dogapp.databinding.FragmentLoginBinding
 import com.example.dogapp.viewmodel.LoginViewModel
 import kotlinx.coroutines.launch
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class LoginFragment : Fragment() {
 
     private lateinit var binding: FragmentLoginBinding

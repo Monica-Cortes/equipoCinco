@@ -1,10 +1,10 @@
 package com.example.dogapp.repository
 
 import com.example.dogapp.model.Cita
+import com.example.dogapp.utils.Constants.CAMPO_ULTIMO_TURNO
 import com.example.dogapp.utils.Constants.COLECCION_CITAS
 import com.example.dogapp.utils.Constants.COLECCION_USUARIOS
-import com.example.dogapp.utils.Constants.CAMPO_ULTIMO_TURNO
-import com.example.dogapp.webservice.ApiUtils
+import com.example.dogapp.webservice.ApiService
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.DocumentReference
@@ -13,15 +13,17 @@ import com.google.firebase.firestore.SetOptions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
-class CitaRepository {
-
-    private val db = FirebaseFirestore.getInstance()
-    private val apiService = ApiUtils.getApiService()
+class CitaRepository @Inject constructor(
+    private val db: FirebaseFirestore,
+    private val auth: FirebaseAuth,
+    private val apiService: ApiService
+) {
 
     // Documento del usuario autenticado: users/{uid}
     private fun usuarioRef(): DocumentReference {
-        val uid = FirebaseAuth.getInstance().currentUser?.uid
+        val uid = auth.currentUser?.uid
             ?: throw IllegalStateException("No hay un usuario autenticado")
         return db.collection(COLECCION_USUARIOS).document(uid)
     }

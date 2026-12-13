@@ -14,7 +14,9 @@ import com.bumptech.glide.Glide
 import com.example.dogapp.R
 import com.example.dogapp.model.Cita
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class DetailCitaFragment : Fragment() {
 
     private lateinit var binding: FragmentDetailCitaBinding
