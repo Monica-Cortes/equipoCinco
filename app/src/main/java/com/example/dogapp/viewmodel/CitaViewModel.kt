@@ -6,11 +6,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.dogapp.model.Cita
 import com.example.dogapp.repository.CitaRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class CitaViewModel : ViewModel() {
-
-    private val citaRepository = CitaRepository()
+@HiltViewModel
+class CitaViewModel @Inject constructor(
+    private val citaRepository: CitaRepository
+) : ViewModel() {
 
     private val _listCitas = MutableLiveData<MutableList<Cita>>()
     val listCitas: LiveData<MutableList<Cita>> get() = _listCitas

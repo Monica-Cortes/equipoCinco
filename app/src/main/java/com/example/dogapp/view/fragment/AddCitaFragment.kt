@@ -17,8 +17,9 @@ import com.example.dogapp.model.Cita
 import androidx.core.content.ContextCompat
 import com.google.android.material.snackbar.Snackbar
 import android.graphics.Typeface
+import dagger.hilt.android.AndroidEntryPoint
 
-
+@AndroidEntryPoint
 class AddCitaFragment : Fragment() {
 
     private lateinit var binding: FragmentAddCitaBinding

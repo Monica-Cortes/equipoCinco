@@ -15,7 +15,9 @@ import com.example.dogapp.model.Cita
 import com.example.dogapp.viewmodel.CitaViewModel
 import android.graphics.Typeface
 import androidx.core.widget.addTextChangedListener
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class EditCitaFragment : Fragment() {
 
     private lateinit var binding: FragmentEditCitaBinding
