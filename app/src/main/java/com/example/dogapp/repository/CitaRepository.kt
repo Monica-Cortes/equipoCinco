@@ -67,16 +67,16 @@ class CitaRepository @Inject constructor(
         }
     }
 
-    suspend fun updateCita(cita: Cita, messageResponse: (String) -> Unit) {
+    suspend fun updateCita(cita: Cita, messageResponse: (Boolean, String) -> Unit) {
         withContext(Dispatchers.IO) {
             try {
                 citasRef().document(cita.id).set(cita).await()
                 withContext(Dispatchers.Main) {
-                    messageResponse("Cita actualizada correctamente")
+                    messageResponse(true, "Cita actualizada correctamente")
                 }
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
-                    messageResponse("Error al actualizar la cita: ${e.message}")
+                    messageResponse(false, "Error al actualizar la cita: ${e.message}")
                 }
             }
         }

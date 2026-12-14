@@ -63,7 +63,7 @@ class CitaViewModel @Inject constructor(
     }
 
     // Pide primero la imagen de la raza y luego actualiza la cita
-    fun updateCita(cita: Cita, message: (String) -> Unit) {
+    fun updateCita(cita: Cita, message: (Boolean, String) -> Unit) {
         viewModelScope.launch {
             _progresState.value = true
             try {
