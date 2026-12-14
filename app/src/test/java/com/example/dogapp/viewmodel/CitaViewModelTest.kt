@@ -80,7 +80,7 @@ class CitaViewModelTest {
     fun `test método deleteCita`() = runBlocking {
         // given: una cita que ya está guardada
         val cita = Cita(id = "abc123", nombreMascota = "Max", raza = "akita")
-        val message: (String) -> Unit = {}
+        val message: (Boolean, String) -> Unit = { _, _ -> }
 
         // when: el ViewModel elimina la cita
         citaViewModel.deleteCita(cita, message)

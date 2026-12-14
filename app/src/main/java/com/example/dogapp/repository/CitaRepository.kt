@@ -52,16 +52,16 @@ class CitaRepository @Inject constructor(
         }
     }
 
-    suspend fun deleteCita(cita: Cita, messageResponse: (String) -> Unit) {
+    suspend fun deleteCita(cita: Cita, messageResponse: (Boolean, String) -> Unit) {
         withContext(Dispatchers.IO) {
             try {
                 citasRef().document(cita.id).delete().await()
                 withContext(Dispatchers.Main) {
-                    messageResponse("Cita eliminada correctamente")
+                    messageResponse(true, "Cita eliminada correctamente")
                 }
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
-                    messageResponse("Error al eliminar la cita: ${e.message}")
+                    messageResponse(false, "Error al eliminar la cita: ${e.message}")
                 }
             }
         }

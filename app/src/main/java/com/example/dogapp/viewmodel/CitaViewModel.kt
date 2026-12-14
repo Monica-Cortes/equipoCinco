@@ -50,7 +50,7 @@ class CitaViewModel @Inject constructor(
         }
     }
 
-    fun deleteCita(cita: Cita, message: (String) -> Unit) {
+    fun deleteCita(cita: Cita, message: (Boolean, String) -> Unit) {
         viewModelScope.launch {
             _progresState.value = true
             try {
