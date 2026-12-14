@@ -67,7 +67,8 @@ class CitaViewModel @Inject constructor(
         viewModelScope.launch {
             _progresState.value = true
             try {
-                val url = citaRepository.getImageByBreed(cita.raza)
+                // Si la API no devuelve imagen, se conserva la que ya tenía la cita
+                val url = citaRepository.getImageByBreed(cita.raza).ifBlank { cita.imagenUrl }
                 citaRepository.updateCita(cita.copy(imagenUrl = url), message)
                 _progresState.value = false
             } catch (e: Exception) {

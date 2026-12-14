@@ -75,4 +75,54 @@ class CitaViewModelTest {
         verify(citaRepository).getImageByBreed("akita")
         verify(citaRepository).saveCita(cita.copy(imagenUrl = url), message)
     }
+
+    @Test
+    fun `test método deleteCita`() = runBlocking {
+        // given: una cita que ya está guardada
+        val cita = Cita(id = "abc123", nombreMascota = "Max", raza = "akita")
+        val message: (String) -> Unit = {}
+
+        // when: el ViewModel elimina la cita
+        citaViewModel.deleteCita(cita, message)
+
+        // then: el repositorio elimina esa misma cita
+        verify(citaRepository).deleteCita(cita, message)
+    }
+
+    @Test
+    fun `test método updateCita`() = runBlocking {
+        // given: una cita editada con otra raza y la URL de la nueva raza
+        val cita = Cita(
+            id = "abc123",
+            raza = "pug",
+            imagenUrl = "https://images.dog.ceo/breeds/akita/akita.jpg"
+        )
+        val url = "https://images.dog.ceo/breeds/pug/pug.jpg"
+        val message: (String) -> Unit = {}
+        `when`(citaRepository.getImageByBreed("pug")).thenReturn(url)
+
+        // when: el ViewModel actualiza la cita
+        citaViewModel.updateCita(cita, message)
+
+        // then: se actualiza la cita con la imagen de la nueva raza
+        verify(citaRepository).updateCita(cita.copy(imagenUrl = url), message)
+    }
+
+    @Test
+    fun `test método updateCita conserva la imagen si la API falla`() = runBlocking {
+        // given: una cita con imagen y una API que no devuelve ninguna URL
+        val cita = Cita(
+            id = "abc123",
+            raza = "pug",
+            imagenUrl = "https://images.dog.ceo/breeds/pug/pug.jpg"
+        )
+        val message: (String) -> Unit = {}
+        `when`(citaRepository.getImageByBreed("pug")).thenReturn("")
+
+        // when: el ViewModel actualiza la cita
+        citaViewModel.updateCita(cita, message)
+
+        // then: la cita mantiene la imagen que ya tenía
+        verify(citaRepository).updateCita(cita, message)
+    }
 }

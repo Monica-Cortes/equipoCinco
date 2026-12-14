@@ -116,6 +116,9 @@ class EditCitaFragment : Fragment() {
                 telefono = binding.etTelefono.text.toString().trim()
             )
 
+            // Evita que un segundo toque lance otra actualización
+            binding.btnEditarCita.isEnabled = false
+
             citaViewModel.updateCita(citaEditada) { mensaje ->
                 Toast.makeText(requireContext(), mensaje, Toast.LENGTH_SHORT).show()
                 findNavController().navigate(R.id.action_editCitaFragment_to_homeFragment)
