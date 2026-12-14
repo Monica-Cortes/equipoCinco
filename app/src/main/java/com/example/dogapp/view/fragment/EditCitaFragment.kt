@@ -119,9 +119,14 @@ class EditCitaFragment : Fragment() {
             // Evita que un segundo toque lance otra actualización
             binding.btnEditarCita.isEnabled = false
 
-            citaViewModel.updateCita(citaEditada) { mensaje ->
+            citaViewModel.updateCita(citaEditada) { exito, mensaje ->
                 Toast.makeText(requireContext(), mensaje, Toast.LENGTH_SHORT).show()
-                findNavController().navigate(R.id.action_editCitaFragment_to_homeFragment)
+                if (exito) {
+                    findNavController().navigate(R.id.action_editCitaFragment_to_homeFragment)
+                } else {
+                    // Si falla, se queda en la pantalla y se puede intentar de nuevo
+                    binding.btnEditarCita.isEnabled = true
+                }
             }
         }
     }

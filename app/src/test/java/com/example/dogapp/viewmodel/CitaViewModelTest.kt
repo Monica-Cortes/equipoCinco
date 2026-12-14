@@ -80,7 +80,7 @@ class CitaViewModelTest {
     fun `test método deleteCita`() = runBlocking {
         // given: una cita que ya está guardada
         val cita = Cita(id = "abc123", nombreMascota = "Max", raza = "akita")
-        val message: (String) -> Unit = {}
+        val message: (Boolean, String) -> Unit = { _, _ -> }
 
         // when: el ViewModel elimina la cita
         citaViewModel.deleteCita(cita, message)
@@ -98,7 +98,7 @@ class CitaViewModelTest {
             imagenUrl = "https://images.dog.ceo/breeds/akita/akita.jpg"
         )
         val url = "https://images.dog.ceo/breeds/pug/pug.jpg"
-        val message: (String) -> Unit = {}
+        val message: (Boolean, String) -> Unit = { _, _ -> }
         `when`(citaRepository.getImageByBreed("pug")).thenReturn(url)
 
         // when: el ViewModel actualiza la cita
@@ -116,7 +116,7 @@ class CitaViewModelTest {
             raza = "pug",
             imagenUrl = "https://images.dog.ceo/breeds/pug/pug.jpg"
         )
-        val message: (String) -> Unit = {}
+        val message: (Boolean, String) -> Unit = { _, _ -> }
         `when`(citaRepository.getImageByBreed("pug")).thenReturn("")
 
         // when: el ViewModel actualiza la cita

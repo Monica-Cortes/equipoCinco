@@ -83,9 +83,12 @@ class DetailCitaFragment : Fragment() {
 
     private fun confirmarEliminacion() {
         val cita = cita ?: return
-        citaViewModel.deleteCita(cita) { mensaje ->
+        citaViewModel.deleteCita(cita) { exito, mensaje ->
             Toast.makeText(requireContext(), mensaje, Toast.LENGTH_SHORT).show()
-            findNavController().navigate(R.id.action_detailCitaFragment_to_homeFragment)
+            // Solo vuelve al Home si la cita se eliminó; si falla, se queda en el detalle
+            if (exito) {
+                findNavController().navigate(R.id.action_detailCitaFragment_to_homeFragment)
+            }
         }
     }
     private fun editarCita(){
