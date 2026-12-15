@@ -5,10 +5,11 @@ Proyecto del curso Desarrollo de Aplicaciones Móviles (Univalle).
 
 ## Arquitectura
 
-MVVM + Repository, con XML + DataBinding (sin Jetpack Compose) y navegación con un único `NavHost`.
+MVVM + Repository, con XML + DataBinding (sin Jetpack Compose), Dagger Hilt para la inyección
+de dependencias y navegación con un único `NavHost`.
 
 ```
-View (Fragment) → ViewModel → Repository → Room (local) / Retrofit (API dog.ceo)
+View (Fragment) → ViewModel → Repository → Firebase (Auth y Firestore) / Retrofit (API dog.ceo)
 ```
 
 ## Requisitos
@@ -24,37 +25,50 @@ View (Fragment) → ViewModel → Repository → Room (local) / Retrofit (API do
 ```
 
 O abrir el proyecto en Android Studio y ejecutarlo en un emulador o dispositivo.
-Se necesita conexión a internet para cargar razas e imágenes.
+Se necesita conexión a internet para iniciar sesión, leer las citas y cargar razas e imágenes.
+
+Pruebas unitarias (JUnit y Mockito):
+
+```bash
+./gradlew testDebugUnitTest
+```
 
 ## Estructura de paquetes
 
 ```
 com.example.dogapp
-├── model/        Cita (Entity), BreedsResponse, DogImageResponse
-├── data/         DogAppDB (Room), CitaDao
-├── webservice/   ApiService (Retrofit), ApiUtils
-├── repository/   CitaRepository
-├── utils/        Constants
-├── viewmodel/    CitaViewModel
+├── DogApp.kt      Application con Hilt
+├── di/            AppModule
+├── model/         Cita, BreedsResponse, DogImageResponse
+├── webservice/    ApiService (Retrofit)
+├── repository/    AuthRepository, CitaRepository
+├── utils/         Constants
+├── viewmodel/     LoginViewModel, CitaViewModel
 └── view/
     ├── MainActivity.kt
     ├── adapter/       CitaAdapter
     ├── viewholder/    CitaViewHolder
-    └── fragment/      Login, Home, AddCita, DetailCita, EditCita
+    └── fragment/      Splash, Login, Home, AddCita, DetailCita, EditCita
 ```
 
-## Pantallas y navegación
+## Pantallas
 
 | HU | Fragment | Descripción |
 |----|----------|-------------|
-| 1.0 | `LoginFragment` | Login con huella (BiometricPrompt) |
+| 0.1 | `SplashFragment` | Splash animado de 5 segundos |
+| 1.0 | `LoginFragment` | Login y registro con email y contraseña (Firebase Auth) |
 | 2.0 | `HomeFragment` | Lista de citas |
 | 3.0 | `AddCitaFragment` | Nueva cita |
-| 4.0 | `DetailCitaFragment` | Detalle de la cita |
+| 4.0 | `DetailCitaFragment` | Detalle y eliminación de la cita |
 | 5.0 | `EditCitaFragment` | Editar cita |
 
-Acciones en `res/navigation/nav_graph.xml`, nombradas `action_origen_to_destino`.
-Los datos entre pantallas se pasan con `Bundle.putSerializable("clave", cita)`.
+Las acciones están en `res/navigation/nav_graph.xml`, nombradas `action_origen_to_destino`.
+La cita se pasa entre pantallas con `Bundle.putSerializable("clave", cita)`.
+
+## Datos
+
+Cada usuario guarda sus citas en Firestore, en `users/{uid}/citas/{id}`.
+El turno sale del contador `ultimoTurno` del documento del usuario, dentro de una transacción.
 
 ## API
 
@@ -65,22 +79,8 @@ Los datos entre pantallas se pasan con `Bundle.putSerializable("clave", cita)`.
 
 La URL de la imagen se guarda en la cita al crearla o editarla.
 
-## Convenciones
-
-- Fragments con `lateinit var binding`, `ViewModel` por `by viewModels()` y un método `controladores()`.
-- `CitaViewModel` extiende `AndroidViewModel`, expone LiveData con backing field y `progresState`.
-- Las operaciones de guardar, actualizar y eliminar reciben un callback `message: (String) -> Unit`.
-  **Navegar solo dentro de ese callback**, nunca justo después de llamar la función.
-- El ViewModel no recarga la lista tras modificar datos: llamar `getListCitas()` en Home.
-- Nombres de funciones y comentarios en español.
-
 ## Librerías
 
-Navigation, Lifecycle (ViewModel y LiveData), Coroutines, Room (con KSP), Retrofit + Gson, Glide,
-Biometric, Lottie, Material, ConstraintLayout, CardView y RecyclerView.
+Navigation, Lifecycle (ViewModel y LiveData), Coroutines, Hilt, Firebase Auth, Firestore,
+Retrofit + Gson, Glide, Material, ConstraintLayout, CardView y RecyclerView.
 Versiones en `gradle/libs.versions.toml`.
-
-## Estado
-
-Esqueleto base: arquitectura, capa de datos, navegación y recursos compartidos.
-La lógica y el diseño de cada pantalla están pendientes (ver los `// TODO HU X.0` en cada fragment).
