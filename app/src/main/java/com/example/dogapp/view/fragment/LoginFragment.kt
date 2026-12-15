@@ -63,7 +63,7 @@ class LoginFragment : Fragment() {
 
     // Activa el login y el registro solo cuando email y contraseña tienen texto
     private fun actualizarBotones() {
-        val camposLlenos = emailIngresado().isNotBlank() && passwordIngresado().isNotBlank()
+        val camposLlenos = loginViewModel.camposCompletos(emailIngresado(), passwordIngresado())
         binding.btnLogin.isEnabled = camposLlenos
         binding.tvRegistrate.isEnabled = camposLlenos
         binding.tvRegistrate.alpha = if (camposLlenos) 1f else 0.5f

@@ -6,11 +6,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.dogapp.R
 import com.example.dogapp.databinding.FragmentSplashBinding
-import kotlinx.coroutines.delay
+import com.example.dogapp.viewmodel.SplashViewModel
 import kotlinx.coroutines.launch
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -18,6 +21,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class SplashFragment : Fragment() {
 
     private lateinit var binding: FragmentSplashBinding
+    private val splashViewModel: SplashViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -34,12 +38,11 @@ class SplashFragment : Fragment() {
         (binding.ivIconoSplash.drawable as? Animatable)?.start()
 
         viewLifecycleOwner.lifecycleScope.launch {
-            delay(SPLASH_DURATION_MS)
-            findNavController().navigate(R.id.action_splashFragment_to_loginFragment)
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                splashViewModel.navegarLogin.collect {
+                    findNavController().navigate(R.id.action_splashFragment_to_loginFragment)
+                }
+            }
         }
-    }
-
-    companion object {
-        private const val SPLASH_DURATION_MS = 5000L
     }
 }

@@ -32,4 +32,8 @@ class LoginViewModel @Inject constructor(
             _registerResult.send(authRepository.register(email, password))
         }
     }
+
+    fun camposCompletos(email: String, password: String): Boolean {
+        return email.isNotBlank() && password.isNotBlank()
+    }
 }
